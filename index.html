@@ -63,7 +63,7 @@
     z-index: 1;
     max-width: 480px;
     margin: 0 auto;
-    padding: 0 0 160px;
+    padding: 0 0 200px;
     min-height: 100dvh;
   }
 
@@ -441,6 +441,33 @@
     cursor: pointer; font-family: 'Noto Sans TC', sans-serif;
   }
 
+  /* ── 底部臨時結算按鈕 ── */
+  .btn-settle-bottom {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    background: transparent;
+    border: 1px solid rgba(239,68,68,0.4);
+    border-radius: var(--radius);
+    color: var(--red-light);
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Noto Sans TC', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  .btn-settle-bottom:hover,
+  .btn-settle-bottom:active {
+    background: var(--red-dim);
+    border-color: var(--red);
+  }
+  .btn-settle-bottom:disabled { opacity: 0.4; cursor: not-allowed; }
+
   input[type=number]::-webkit-inner-spin-button,
   input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
   input[type=number] { -moz-appearance: textfield; }
@@ -581,7 +608,7 @@
     </div>
   </div>
 
-  <!-- 臨時結算 -->
+  <!-- 臨時結算說明 -->
   <div class="settle-section">
     <div class="section-header">
       <div class="section-icon red">🔔</div>
@@ -590,25 +617,24 @@
     <div class="settle-body">
       <div class="settle-desc">
         <strong>⚠️ 提早結束營運時使用</strong><br>
-        點擊後將立即結算當月帳目、寄送報表並清空本月紀錄。<br>
+        點擊下方「臨時結算」按鈕，將立即結算當月帳目、寄送報表並清空本月紀錄。<br>
         功能開關設定以試算表「功能開關」頁為準。
       </div>
-      <button class="btn-settle" id="settle-btn" onclick="openDialog()">
-        <span>🔔</span>
-        <span>執行臨時結算</span>
-      </button>
     </div>
   </div>
 
   <div style="height: 16px;"></div>
 </div>
 
-<!-- Submit -->
+<!-- 底部固定區：送出 + 臨時結算 -->
 <div class="submit-area">
   <div class="submit-area-inner">
     <button class="btn-submit" id="submit-btn" onclick="submitData()">
       <div class="spinner" id="spinner"></div>
       <span id="submit-label">🚀 送出紀錄</span>
+    </button>
+    <button class="btn-settle-bottom" id="settle-btn" onclick="openDialog()">
+      🔔 臨時結算
     </button>
   </div>
 </div>
@@ -758,7 +784,7 @@ async function confirmSettle() {
   closeDialog();
   const btn = document.getElementById('settle-btn');
   btn.disabled = true;
-  btn.innerHTML = '<span>⏳</span><span>結算中，請稍候…</span>';
+  btn.textContent = '⏳ 結算中，請稍候…';
   showToast('臨時結算執行中…', 'loading', '⏳');
 
   try {
@@ -779,7 +805,7 @@ async function confirmSettle() {
     showToast('結算失敗，請稍後再試', 'error', '✕');
   } finally {
     btn.disabled = false;
-    btn.innerHTML = '<span>🔔</span><span>執行臨時結算</span>';
+    btn.textContent = '🔔 臨時結算';
   }
 }
 
